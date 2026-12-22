@@ -145,3 +145,66 @@ legend { padding: 0 6px; font-size: 11px; color: var(--muted); }
   .tableHead span:last-child, .tableRow > span:last-child { display: none; }
   .infoRow, .providerRow { grid-template-columns: 1fr; gap: 5px; padding: 13px 0; }
 }
+
+/* Internal console, aligned with the approved ALSVID dashboard reference. */
+:root { --bg: #f5f7fb; --panel: #fff; --ink: #101b2c; --muted: #76869e; --line: #e8edf4; --soft: #e5efff; --accent: #087cff; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #087cff; outline-offset: 3px; }
+.shell { grid-template-columns: 208px minmax(0, 1fr); }
+.rail { padding: 0 14px 18px; background: #fafbfe; border-color: #e9edf5; }
+.brand { height: 68px; display: flex; align-items: center; flex: none; margin: 0 -14px 16px; padding: 0 38px; font-size: 25px; font-weight: 800; letter-spacing: -.04em; color: #090f19; border-bottom: 1px solid #eef1f6; background: white; }
+.rail nav { gap: 2px; }
+.navSection { margin: 18px 12px 8px; color: #8b9ab2; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.navItem { justify-content: flex-start; min-height: 37px; padding: 9px 12px; gap: 12px; font-size: 12px; color: #425570; border-radius: 9px; }
+.navItem > svg { flex: none; }
+.navLabel { flex: 1; }
+.rail nav a:hover { background: #eef4ff; color: #087cff; }
+.navItem.active { color: #087cff; background: #dfebff; font-weight: 600; }
+.navItemDisabled { opacity: .58; }
+.navStatus { font-size: 8px; padding: 1px 4px; border: 0; color: #8a9ab1; background: #eef2f7; }
+.railFoot { font-size: 9px; letter-spacing: .03em; color: #92a0b6; }
+.appBody { min-width: 0; }
+.appHeader { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 18px; padding: 0 24px; border-bottom: 1px solid #edf1f6; background: #ffffffed; backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 45; }
+body[data-alsvid-environment="test"] .appHeader { top: 34px; }
+.topNavigation { display: flex; align-items: stretch; align-self: stretch; gap: clamp(15px, 2vw, 31px); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topLink { flex: none; display: flex; align-items: center; position: relative; color: #14233a; font-size: 13px; font-weight: 550; white-space: nowrap; }
+.topLink:hover, .topLink.selected { color: #087cff; }
+.topLink.selected::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #087cff; }
+.topLink.disabled { color: #8c99ac; }
+.headerActions { display: flex; align-items: center; gap: 18px; flex: none; }
+.headerPopover { position: relative; }
+.headerPopover summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.headerPopover summary::-webkit-details-marker { display: none; }
+.headerPopover:not(.accountPopover) summary { padding: 7px 0; }
+.accountAvatar { background: #e5eefb; color: #3971b6; width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; }
+.accountLabel { display: grid; gap: 3px; }
+.accountLabel strong { font-size: 12px; font-weight: 600; }
+.accountLabel small { font-size: 10px; color: #8291a6; }
+.popoverPanel { position: absolute; top: calc(100% + 16px); right: 0; width: 290px; background: white; padding: 18px; border: 1px solid #e8edf4; border-radius: 12px; box-shadow: 0 12px 40px #25395920; font-size: 13px; }
+.popoverPanel label { display: block; margin-bottom: 9px; font-weight: 600; }
+.popoverPanel nav { max-height: 310px; overflow-y: auto; margin-top: 10px; }
+.popoverPanel a { display: flex; align-items: center; justify-content: space-between; padding: 10px 5px; border-radius: 5px; }
+.popoverPanel a:hover { color: #087cff; background: #f1f6ff; }
+.popoverPanel p { color: #76869e; font-size: 12px; line-height: 1.7; }
+.workspace { padding: 16px 18px 32px; }
+.shell .workspace h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; font-weight: 650; letter-spacing: -.03em; }
+.shell .workspace > header, .shell .workspace > section > header { padding: 12px 6px; }
+.primaryButton { background: #087cff; }
+input:focus, select:focus { border-color: #087cff; box-shadow: 0 0 0 3px #087cff10; }
+@media (max-width: 1100px) { .appHeader { padding: 0 18px; gap: 15px; } .topNavigation { gap: 20px; } .accountLabel { display: none; } .headerActions { gap: 15px; } }
+@media (max-width: 850px) {
+  .shell { display: block; }
+  .mobileNav { top: 34px; background: #ffffffed; }
+  .mobileNav summary strong { font-size: 20px; letter-spacing: -.04em; }
+  .mobileNav summary span { color: #087cff; }
+  .appHeader { top: 87px; height: 54px; padding: 0 16px; z-index: 35; }
+  body[data-alsvid-environment="test"] .appHeader { top: 87px; }
+  body[data-alsvid-environment="production"] .appHeader { top: 53px; }
+  .headerActions { gap: 12px; }
+  .accountAvatar { width: 28px; height: 28px; }
+  .accountPopover summary > svg { display: none; }
+  .topLink { font-size: 12px; }
+  .workspace { padding: 16px 14px 30px; }
+  .popoverPanel { position: fixed; top: 144px; right: 14px; width: min(320px, calc(100vw - 28px)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0s !important; } }

@@ -135,7 +135,7 @@ export default function ProductClient() {
 
       {message ? <div className={styles.notice}>{message}</div> : null}
 
-      <div className={styles.platforms}>
+      <div className={styles.platforms} id="catalog">
         {catalog.platforms.map((platform) => (
           <article key={platform.id}>
             <span>{platform.code}</span>
@@ -212,7 +212,7 @@ export default function ProductClient() {
         </form>
       </section>
 
-      <section className={styles.section}>
+      <section className={styles.section} id="engineering">
         <div className={styles.sectionHead}>
           <div><span>工程发布</span><h2>零部件、BOM 与生产规格</h2></div>
           <p>发布是受控状态转换。BOM Revision 和 Build Specification 一旦发布，就不能被静默修改；后续变更必须形成新的受控版本。</p>

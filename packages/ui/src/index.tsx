@@ -1,7 +1,12 @@
+import { AppHeader } from './header';
+import { Icon } from './icon';
+export { Icon } from './icon';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 export interface AppNavItem {
   label: string;
+  icon?: string;
+  topLevel?: boolean;
   href: string;
   active?: boolean;
   section?: string;
@@ -27,6 +32,7 @@ function NavigationItems({ navigation, activeClassName }: { navigation: readonly
         const showSection = item.section && item.section !== previousSection;
         const content = (
           <>
+            <Icon name={item.icon ?? 'box'} size={18} />
             <span className="navLabel">{item.label}</span>
             {item.status ? <span className="navStatus">{item.status}</span> : null}
           </>
@@ -38,7 +44,7 @@ function NavigationItems({ navigation, activeClassName }: { navigation: readonly
             {item.disabled ? (
               <span className="navItem navItemDisabled" aria-disabled="true">{content}</span>
             ) : (
-              <a className={`navItem${item.active ? ` ${activeClassName ?? 'active'}` : ''}`} href={item.href}>{content}</a>
+              <a className={`navItem${item.active ? ` ${activeClassName ?? 'active'}` : ''}`} href={item.href} aria-current={item.active ? 'page' : undefined}>{content}</a>
             )}
           </div>
         );
@@ -55,6 +61,7 @@ export function AppShell({
   footer = 'ALSVID V1',
   workspaceId,
   classNames = {},
+  accountName,
 }: PropsWithChildren<{
   navigation: readonly AppNavItem[];
   brand?: ReactNode;
@@ -62,9 +69,10 @@ export function AppShell({
   footer?: ReactNode;
   workspaceId?: string;
   classNames?: AppShellClassNames;
+  accountName?: string;
 }>) {
   return (
-    <main className={classNames.shell ?? 'shell'}>
+    <div className={classNames.shell ?? 'shell'}>
       <details className="mobileNav">
         <summary><strong>{brand}</strong><span>菜单</span></summary>
         <nav className="mobileNavPanel"><NavigationItems navigation={navigation} activeClassName={classNames.active} /></nav>
@@ -76,8 +84,8 @@ export function AppShell({
         </nav>
         <div className={classNames.footer ?? 'railFoot'}>{footer}</div>
       </aside>
-      <section className={classNames.workspace ?? 'workspace'} id={workspaceId}>{children}</section>
-    </main>
+      <div className="appBody"><AppHeader navigation={navigation} accountName={accountName} /><main className={classNames.workspace ?? 'workspace'} id={workspaceId}>{children}</main></div>
+    </div>
   );
 }
 
